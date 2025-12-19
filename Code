@@ -1,0 +1,252 @@
+import time
+
+#list for food options
+food_options = [
+    "Black Pepper", "Yogurt", "Almonds", "Berries", "Spinach",
+    "Broccoli", "Carrots", "Garlic", "Oats", "Sweet Potatoes",
+    "Salmon", "Eggs", "Tomatoes", "Green Tea", "Walnuts",
+    "Chickpeas", "Apples", "Oranges", "Avocado", "Dark Chocolate",
+    "Bell Peppers", "Mushrooms", "Quinoa", "Cucumber", "Turmeric",
+    "Lentils", "Greek Yogurt", "Chia Seeds"
+]
+
+#list for goal options
+goal_options = [
+    "Heart health", "Protein", "Antioxidant", "Healthy skin",
+    "Iron", "Strong body", "Eye health", "Immunity",
+    "Vitamin A", "Vitamin C", "Healthy fats", "Digestion",
+    "Fiber", "Anti-inflammatory", "Brain health", "Hydration"
+]
+
+#Dictionary for taste options
+taste_sets = {
+                    "sweet": {"Maple almonds", "Dried figs", "Greek yogurt", "Baked sweet potato", "Smoothie", "Apple slices", "Baked apple chips"},
+                    "salty": {"Roasted chickpeas", "Jerky", "Hummus", "Mashed potatoes", "Vegetable broth", "Celery sticks", "Popcorn"},
+                    "sour": {"Pickles", "Dried cherries", "Sorbet", "Berries", "Lemon water", "Green apple", "Pickled veggies"},
+                    "bitter": {"Dark chocolate", "Dried cranberries", "Dark Chocolate mousse", "Steamed kale", "Black tea", "Arugula", "Roasted Bitter Melon"},
+                    "spicy": {"Spicy roasted nuts", "Spicy dried edamame", "Spicy hummus", "Chili-lime cauliflower", "Spicy broth", "Bell peppers", "Baked chili chickpeas"},
+                    "umami": {"Roasted edamame", "Spicy Jerky", "Miso soup", "Avocado toast", "Soy based broth", "Mushrooms", "Roasted Seaweed"},
+                    "tangy": {"Fruity trail mix", "Dried apricots", "Lemon yogurt", "Sorbet", "Orange juice", "Pineapple", "Roasted chickpeas w/ lime"}
+                }
+
+
+#Dictionary for texture options:
+texture_sets = {
+                    "crunchy": {"Maple almonds", "Roasted chickpeas", "Pickles", "Dark chocolate", "Spicy roasted nuts", "Roasted edamame", "Fruity trail mix"},
+                    "chewy": {"Dried figs", "Jerky", "Dried cherries", "Dried cranberries", "Spicy dried edamame", "Spicy Jerky", "Dried apricots"},
+                    "creamy": {"Greek yogurt", "Hummus", "Sorbet", "Dark Chocolate mousse", "Spicy hummus", "Miso soup", "Lemon yogurt"},
+                    "soft": {"Baked sweet potato", "Mashed potatoes", "Berries", "Steamed kale", "Chili-lime cauliflower", "Avocado toast", "Sorbet"},
+                    "liquid": {"Smoothie", "Vegetable broth", "Lemon water", "Black tea", "Spicy broth", "Soy based broth", "Orange juice"},
+                    "fibrous": {"Apple slices", "Celery sticks", "Green apple", "Arugula", "Bell peppers", "Mushrooms", "Pineapple"},
+                    "crispy": {"Baked apple chips", "Popcorn", "Pickled veggies", "Roasted Bitter Melon", "Baked chili chickpeas", "Roasted Seaweed", "Roasted chickpeas w/ lime"}
+                }
+
+#If food they provide is invalid, it will be added to a file so it can be added into the program manually
+def invalidfoodlist(food):
+    f = open("invalid_foods.txt", "a") #open file
+    f.write("\n" + food) #write in file w new line
+    f.close() #stop writing
+
+#If goal they provide is invalid, it will be added to a file so it can be added into the program manually
+def invalidgoallist(goal):
+    f = open("invalid_goals.txt", "a")
+    f.write("\n" + goal)
+    f.close()
+
+#create function to provide benefit when they enter a food
+def food_to_benefit():
+    #open file/read file
+    try:
+        f = open("food_benefits.txt", "r")
+        lines = f.readlines()
+        f.close()
+    except:
+        return #if file missing, exit but it cant be missing
+    while True:
+        food = input("Enter a food:\n> ").lower().strip("") #get food input
+
+        for line in lines: #for every line in the file
+            if "," in line: #every line
+                foodoption, benefit = line.split(",", 1) #separate food and benefit
+                foodoption = foodoption.strip().lower() #Strip food name of spaces
+                benefit = benefit.strip() #same for benefit
+            
+
+            if food == foodoption: #if food exists
+                    time.sleep(.5)
+                    print(f"Benefit: {benefit}") #show benefit
+                    time.sleep(1)
+                    break
+        else: #if invalid
+            print("Sorry, that food is not yet in our database but it has been saved for future improvement.") 
+            invalidfoodlist(food) #log into separate file
+
+
+        while True:
+            again = input("\nDo you want to ask again or go to a different question? (again/diff)\n> ").lower().strip() #ask again
+            if again in ["again", "a"]:
+                break
+            elif again in ["diff", "d"]:
+                return
+            else:
+                print("Please enter 'again' or 'diff'") #error handling
+
+
+#function for turning goals to foods, opposite as above
+def goal_to_foods():
+    try:
+        f = open("goal_foods.txt", "r")
+        lines = f.readlines()
+        f.close()
+    except:
+        return
+    while True:
+        goal = input("Enter your health goal:\n> ").lower().strip()
+
+        for line in lines:
+            if "," in line:
+                goaloption, foods = line.split(",", 1)
+                goaloption = goaloption.strip().lower()
+                foods = foods.strip()
+                
+            if goal == goaloption:
+                    time.sleep(.5)
+                    print(f"Foods that support {goal}: {foods}")
+                    time.sleep(.1)
+                    break
+        else:
+            print("Sorry, that goal is not yet in our database but it has been saved for future improvement.")
+            invalidgoallist(goal)
+
+        while True:
+            again = input("\nDo you want to ask again or go to a different question? (again/diff)\n> ").lower().strip()
+            if again in ["again", "a"]:
+                3
+                break
+            elif again in ["diff", "d"]:
+                return
+            else:
+                print("Please enter 'again' or 'diff'")
+
+#suggests food based on craving  , taste and texture considered
+def cravings_to_alternatives():
+    
+    while True: #ask for taste/texture and remove spaces
+        taste = input("\nWhat taste are you craving?\n> ").lower().strip()
+        texture = input("What texture are you craving?\n> ").lower().strip()
+
+
+        if taste in taste_sets and texture in texture_sets: #if taste/texture exist
+                    alt = taste_sets[taste].intersection(texture_sets[texture]) #find intersection between the taste and texture
+
+                    if alt: #if it exists
+                        print("\nHealthy alternatives:") #print it
+                        for altitem in alt:
+                            print("-", altitem) # print with dash
+        else:
+                    print("Taste or texture not recognized.") # if taste/texture doesn't exist
+
+        while True:
+            again = input("\nDo you want to ask again or go to a different question? (again/diff)\n> ").lower().strip()
+            if again in ["again", "a"]:
+                break
+            elif again in ["diff", "d"]:
+                return
+            else:
+                print("Please enter 'again' or 'diff'")
+
+print("\nWelcome to the Nutrition Helper!") #welcome message outside of main function so it doesn't repeat if they want options again
+time.sleep(.5)
+print("What would you like to do?")
+
+def main():
+    #options variety
+    yesopt = ["yes", "y", "ye"] 
+    noopt = ["no", "nah", "n"]
+    valid_options = ["fb", "gb", "cb", "quit"]
+    while True: #while app is working
+   
+        #show options
+        time.sleep(.5)
+        print("\n- fb (enter a food and learn it's health benefit)")
+        time.sleep(.25)
+        print("- gb (enter your health goal and learn a food that will help you achieve it)")
+        time.sleep(.25)
+        print("- cb (enter your cravings to find a healthier alternative)")
+        time.sleep(.25)
+        print("- quit")
+
+        choice = input("> ").lower().strip() #input choice with >
+
+        while choice not in valid_options: #if choice not valid
+            print("Invalid option. Please try again.")
+            choice = input("> ").lower().strip()
+
+        #if choose fb
+        if choice == "fb":
+            while True:
+                optionfb = input("Do you want to see food options? (yes/no)\n> ").lower().strip() #ask to show options
+                if optionfb in yesopt:
+                    print("\nAvailable foods:")
+                    for food in food_options:
+                        print("-", food) #print food list
+                        time.sleep(.25)
+                    break
+                elif optionfb in noopt: #if no options, run food to benefit function
+                    break
+                else:
+                    print("Please type yes/ no")
+            food_to_benefit()
+
+        #same as above but gb
+        elif choice == "gb":
+            while True:
+                optiongb = input("Do you want to see goal options? (yes/no)\n> ").lower().strip()
+                if optiongb in yesopt:
+                    print("\nAvailable goals:")
+                    for goal in goal_options:
+                        print("-", goal)
+                        time.sleep(.25)
+                    break
+                elif optiongb in  noopt:
+                    break
+                else: 
+                    print("Please type yes/no")
+    
+            goal_to_foods()
+
+        #if choose cb
+        elif choice == "cb":
+            while True:
+                optioncb = input("Do you want to see texture/taste options? (yes/no)\n> ").lower().strip()
+                time.sleep(.5)
+                if optioncb in yesopt:
+                    tastekey = taste_sets.keys() #choose only key from dictionary, not definitions/whole hthing
+                    print("\nTastes:")
+                    for tast in tastekey:
+                        print(f"-{tast}") #print neatly
+                        time.sleep(.25)
+                    
+                    #same for textures
+                    time.sleep(.5)
+                    texturekey = texture_sets.keys()
+                    print("\nTextures:")
+                    for text in texturekey:
+                        print(f"-{text}")
+                        time.sleep(.25)
+
+            
+                    break
+                elif optionfb in noopt:
+                    break
+                else:
+                    print("Please type yes/ no")
+            cravings_to_alternatives()
+
+        #bye
+        elif choice == "quit":
+            print("Goodbye!")
+            break #end app
+
+
+main()

@@ -1,0 +1,22 @@
+'''How might I help a person who is struggling to manage nutrition needs with other aspects of their life, including time/cost/capability?
+
+In an interview, someone said:
+She often chooses convenience over healthy snacks.
+When busy, she eats whatever is easy, even if it’s not nutritious.
+She knows how to eat healthier, but doesn’t always follow through.
+Frustrated with herself for not choosing healthier options.
+She is honest and self-aware about her habits, but doesn’t have a solution.
+
+
+Aimed towards:
+People with busy schedules
+Don’t focus on diet too much 
+Picky eaters
+Can’t afford/access healthy foods
+
+The typical user of my program is someone who might be picky or just in a quick need for guidance on what to implement into their diet to achieve certain physical/internal health goals, or on how the foods they already eat are helping them. It should provide a quick solution with common ingredients, not one that Google might give you that you have to take time to read/research to fully understand. For the cravings section, if someone is craving a very specific flavour or texture but wants to eat something on the healthier side, it’ll analyze both the craving and the texture to find a good replacement. If they have foods/goals not in the database, they will be saved to further improve the code and widen the audience. 
+
+
+with more time, I would add different lists of foods for different budgets/regions or more foods for each goal/vise versa
+
+'''

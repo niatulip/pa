@@ -1,0 +1,4 @@
+craving1, alt1
+craving2, alt 2
+craving3, alr3
+craving4, alt4
